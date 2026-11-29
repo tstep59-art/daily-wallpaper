@@ -314,6 +314,26 @@ def build_prompt(
     else:
         subject += "Any small characters or animals must remain tiny incidental details. "
 
+    if profile_name == "night":
+        lighting = (
+            "STRICT NIGHTTIME SCENE: the overall image must be unmistakably nighttime, with a deep midnight "
+            "navy, indigo and near-black sky and dark surrounding architecture. Keep most background areas "
+            "dim and low-key; use warm lanterns, glowing food-stall signs, neon, shop windows and reflections "
+            "as small vivid pools of light. A lively night-market street is welcome: rows of paper lanterns, "
+            "compact food stalls, steam rising into the cool night air, colorful signboards and wet stone "
+            "pavement reflecting amber and magenta light. Preserve dark negative space and a clear night "
+            "silhouette; do not turn the scene into daylight, golden hour or a brightly illuminated daytime scene. "
+        )
+    elif profile_name == "evening":
+        lighting = (
+            "DUSK OR EARLY EVENING lighting, with a deepening blue-violet sky, warm shop windows and lanterns "
+            "beginning to glow; keep the atmosphere between sunset and night, not midday. "
+        )
+    else:
+        lighting = (
+            "Bright, inviting daylight exposure with rich variation, natural light and clear visual hierarchy. "
+        )
+
     return (
         f"{STYLES[style_name]} {subject}"
         "16-bit pixel art. Vertical 9:16 smartphone wallpaper, immersive environment, scenery-led composition. "
@@ -321,10 +341,9 @@ def build_prompt(
         "Keep the upper area visually calm for the phone clock and notifications. "
         "Use crisp small-to-medium square pixels, precise clusters, clean stepped edges, pixel-by-pixel highlights "
         "and shadows, nuanced lighting, intricate materials and premium classic 16-bit RPG game-art finish. "
-        "Bright, inviting, luminous exposure with rich variation and clear visual hierarchy. "
+        f"{lighting}"
         "Avoid oversized coarse pixels, excessive dithering, muddy blocks, blur, painterly brushwork, watercolor, "
         "photorealism, 3D rendering, vector art, chibi or childish cartoon styling. "
-        "Dark cliffs and heavy shadow masses must not dominate the foreground. "
         "No large characters, close-up animals, no text, no letters, watermark, logo, border or frame."
     )
 
