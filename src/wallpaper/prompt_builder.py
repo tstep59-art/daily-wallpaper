@@ -203,6 +203,16 @@ THEMES = {
     "rainy_alley": "a detailed urban backstreet with awnings, puddles, shopfronts, overhead cables and glowing windows",
     "harbor_festival": "a festive waterfront celebration with boats, lanterns, stalls, bridges and reflections",
     "miniature_world": "a detailed handcrafted miniature world with tiny buildings, winding roads, layered props and playful scale",
+    "tiny_shops": "a charming little shopping lane of individually detailed tiny storefronts: a bakery with bread displays, a bookshop with packed shelves, a cozy cafe with outdoor tables, and a flower shop overflowing with plants, lanterns and inviting windows",
+    "animal_village": "a whimsical village inhabited by tiny animal shopkeepers and neighbors, with miniature homes, workshops, gardens, winding lanes and many small everyday stories",
+    "solarpunk_city": "a hopeful solarpunk city where lush rooftop gardens, trees, clean transit, glass towers, sky bridges and renewable-energy details blend into a beautiful green urban landscape",
+    "cozy_cabin": "a secluded storybook cabin retreat beside a lake or forest, with warm glowing windows, a little footbridge, garden details and seasonal scenery",
+    "travel_moment": "a picturesque travel snapshot of a small railway station, harbor, mountain town or old city lane, with local architecture, tiny travelers and a strong sense of place",
+    "sky_world": "a whimsical world above the clouds with floating islands, tiny villages, hanging gardens, airships, waterfalls and bridges between the islands",
+    "underwater_city": "a magical underwater town with glass-domed homes, glowing coral streets, tiny submarines, sea gardens and schools of colorful fish",
+    "animal_bakery": "a tiny woodland bakery run by small animals, with warm ovens, bread displays, flour sacks, flower boxes and a cozy village street outside",
+    "night_bazaar": "a colorful night bazaar with closely packed independent stalls, handmade goods, steaming street food, fabric canopies, paper lanterns and lively narrow lanes",
+    "storybook_bookshop": "a tiny storybook bookshop tucked into an old-town street, with floor-to-ceiling shelves, a rolling library ladder, reading nook, potted plants and warmly lit windows",
 }
 
 COMPOSITIONS = (
@@ -332,6 +342,16 @@ def build_prompt(
     if theme_name == "cozy_room":
         subject += ("Show a colorful miniature pixel game visibly playing on the CRT, not a blank screen or app icons. "
                     "Capture a lively instant: floating square pixel motes, tiny light fragments and subtle trails. ")
+    if theme_name == "tiny_shops":
+        subject += ("Show several distinct little storefronts in one connected street scene: bakery, bookshop, cafe and flower shop, "
+                    "each recognizable through its window displays and props. Add tiny animal shopkeepers or customers as optional "
+                    "background details, with no readable lettering or oversized characters. ")
+    if theme_name == "animal_village":
+        subject += ("Populate the village with several different tiny animal residents doing everyday activities around their homes "
+                    "and workshops; keep the buildings and environment as the main subject. ")
+    if theme_name == "animal_bakery":
+        subject += ("Show a miniature bakery interior and its surrounding street, with tiny animal bakers preparing pastries; "
+                    "the shop and its pixel-art details remain more prominent than the animals. ")
     if theme_name == "toy_village":
         subject += ("Make the clockwork toy-city identity unmistakable: monumental clock tower, oversized interlocking gears, "
                     "toy-block architecture, spring mechanisms and a visible miniature railway. Never depict an ordinary village. ")
