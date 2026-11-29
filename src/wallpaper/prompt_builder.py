@@ -324,6 +324,12 @@ def build_prompt(
             "pavement reflecting amber and magenta light. Preserve dark negative space and a clear night "
             "silhouette; do not turn the scene into daylight, golden hour or a brightly illuminated daytime scene. "
         )
+    elif profile_name == "pre_dawn":
+        lighting = (
+            "PRE-DAWN BLUE-HOUR SCENE: keep the sky and surroundings deep navy and indigo, still visibly dark "
+            "before sunrise. Use only a faint cool glow at the far horizon and sparse warm lamps or window lights. "
+            "No bright sunlight, golden-hour glow or daytime exposure. "
+        )
     elif profile_name == "evening":
         lighting = (
             "DUSK OR EARLY EVENING lighting, with a deepening blue-violet sky, warm shop windows and lanterns "
