@@ -6,8 +6,8 @@ from datetime import date
 from .spot_selector import Spot
 
 STYLES = {
-    "landscape": ("Premium 16-bit RPG pixel art, refined small-to-medium square pixels, deliberate pixel clusters, "
-                  "clean stepped edges, detailed materials, nuanced pixel shading, luminous highlights and "
+    "landscape": ("Premium 16-bit RPG pixel art, clearly visible small square pixels, dense deliberate pixel clusters, "
+                  "hard stepped edges, pixel-by-pixel material details, compact palette shading and crisp luminous highlights. The image must read unmistakably as hand-crafted pixel art, never as a smooth image with a pixel filter. "
                   "professional game-background composition. Never use a pixel filter over a normal image."),
     "animal": ("Premium 16-bit RPG pixel art with refined square-pixel clusters, clean stepped silhouettes, "
                "detailed materials and nuanced shading. Any animal is a tiny incidental environmental detail, "
@@ -393,10 +393,9 @@ def build_prompt(
         "16-bit pixel art. Vertical 9:16 smartphone wallpaper, immersive environment, scenery-led composition. "
         "Scenery should occupy 80 to 90 percent of the frame. no large characters. "
         "Keep the upper area visually calm for the phone clock and notifications. "
-        "Use crisp small-to-medium square pixels, precise clusters, clean stepped edges, pixel-by-pixel highlights "
-        "and shadows, nuanced lighting, intricate materials and premium classic 16-bit RPG game-art finish. "
+        "Use a clearly visible fine square-pixel grid with many small, individually readable pixels, dense precise clusters, hard stepped edges, pixel-by-pixel highlights and shadows, controlled limited-palette dithering, intricate materials and premium classic 16-bit RPG game-art finish. The result should look more distinctly pixelated than a soft modern illustration while retaining fine detail. "
         f"{lighting}"
-        "Avoid oversized coarse pixels, excessive dithering, muddy blocks, blur, painterly brushwork, watercolor, "
+        "Avoid oversized coarse pixels, excessive dithering, muddy blocks, blur, smooth gradients, painterly brushwork, watercolor, "
         "photorealism, 3D rendering, vector art, chibi or childish cartoon styling. "
         "No large characters, close-up animals, no text, no letters, watermark, logo, border or frame."
     )
