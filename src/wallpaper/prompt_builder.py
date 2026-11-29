@@ -109,6 +109,34 @@ WEATHER_PHRASES = {
     "thunderstorm": "distant storm clouds and occasional faraway lightning",
     "unknown": "balanced ambient light and a calm atmosphere",
 }
+
+# Weather cues are phrased to agree with the selected time of day.
+def weather_scene_for(condition: str, profile_name: str) -> str:
+    is_dark = profile_name in ("pre_dawn", "night")
+    if condition == "clear":
+        return (
+            "a clear deep-blue or star-filled night sky with crisp moonlight"
+            if is_dark else "a clear sky with crisp natural daylight and clean distant visibility"
+        )
+    if condition == "partly_cloudy":
+        return (
+            "broken clouds crossing a dark sky, with moonlight or a few stars visible"
+            if is_dark else "drifting clouds with occasional soft sunlight breaking through"
+        )
+    if condition == "overcast":
+        return "a thick layered cloud ceiling and soft, subdued ambient light"
+    if condition == "fog":
+        return "mist and low fog wrapping around buildings and landscape, with softened distant silhouettes"
+    if condition == "rain":
+        return "visible rainfall, beads of water, puddles and atmospheric reflections on streets and surfaces"
+    if condition == "snow":
+        return "visible delicate snowfall, snow gathering on roofs and ledges, and a quiet wintry atmosphere"
+    if condition == "thunderstorm":
+        return (
+            "dramatic storm clouds with occasional distant lightning briefly illuminating the dark scene"
+            if is_dark else "dramatic storm clouds and distant lightning beneath a subdued daytime sky"
+        )
+    return "balanced natural ambience consistent with the current time of day"
 THEMES = {
     "nature": "an expansive natural world of forests, lakes, coastlines, gardens, rivers and countryside",
     "sky_castle": "a breathtaking castle city floating high above a sea of clouds, monumental fantasy towers, hanging gardens, waterfalls falling into the sky and delicate bridges between cloud islands",
@@ -292,11 +320,11 @@ def build_prompt(
     subject += f"Location inspiration (minor detail only): {spot.visual}. "
     subject += f"Season: {season} — {_SEASON_PHRASES[season]}. "
     if theme_name in WEATHER_SENSITIVE_THEMES:
-        subject += f"Ambient weather: {WEATHER_PHRASES[condition]}. "
-        if condition == "rain" and slot == "night":
-            subject += "Rainy night atmosphere. "
+        subject += f"Weather appearance: {weather_scene_for(condition, profile_name)}. "
+        if condition == "rain" and profile_name in ("evening", "night", "pre_dawn"):
+            subject += "Keep the night dark; let rain-slick surfaces reflect only nearby lanterns, signs and windows. "
         if condition == "snow":
-            subject += "gentle snowfall. "
+            subject += "Show visible snow accumulation on suitable outdoor surfaces. "
         if season == "winter":
             subject += "winter scenery details. "
     else:
