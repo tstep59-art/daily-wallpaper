@@ -9,11 +9,11 @@ STYLES = {
     "landscape": ("Premium 16-bit RPG pixel art, clearly visible small square pixels, dense deliberate pixel clusters, "
                   "hard stepped edges, pixel-by-pixel material details, compact palette shading and crisp luminous highlights. The image must read unmistakably as hand-crafted pixel art, never as a smooth image with a pixel filter. "
                   "professional game-background composition. Never use a pixel filter over a normal image."),
-    "animal": ("Premium 16-bit RPG pixel art with refined square-pixel clusters, clean stepped silhouettes, "
-               "detailed materials and nuanced shading. Any animal is a tiny incidental environmental detail, "
+    "animal": ("Premium 16-bit RPG pixel art with clearly visible small square pixels, dense deliberate pixel clusters, crisp stepped silhouettes, "
+               "pixel-by-pixel material details and compact palette shading. Any animal is a tiny incidental environmental detail, "
                "never a character portrait or focal subject."),
-    "aesthetic": ("Premium 16-bit pixel-art game environment, crisp intentional pixel clusters, clean stepped "
-                  "outlines, intricate architecture and objects, cohesive lighting and polished retro game art."),
+    "aesthetic": ("Premium 16-bit pixel-art game environment with a clearly visible fine square-pixel grid, dense intentional pixel clusters, hard stepped "
+                  "outlines, intricate pixel-by-pixel architecture and objects, cohesive lighting and polished retro game art."),
 }
 _STYLE_WEIGHTS = {"landscape": 8, "animal": 1, "aesthetic": 1}
 
