@@ -256,19 +256,28 @@ WEATHER_SENSITIVE_THEMES = set(THEMES) - INDOOR_THEMES - {"cosmic", "space_colon
 THEME_HISTORY_LIMIT = 1
 
 
+_NIGHT_ONLY_THEMES = {"aurora_village", "bioluminescent_forest", "night_market", "night_bazaar", "dream_train"}
+_DAYTIME_PROFILES = {"morning", "day", "afternoon"}
+
+
 def choose_theme(
     previous_theme: str | None = None,
     rng=None,
     recent_themes: list[str] | None = None,
+    time_profile: str | None = None,
 ) -> str:
-    """Choose a theme while avoiding the immediately previous theme."""
+    """Choose a varied theme while avoiding repeats and time-incompatible scenes."""
     rng = rng or random
     avoided = set((recent_themes or [])[:THEME_HISTORY_LIMIT])
     if previous_theme:
         avoided.add(previous_theme)
-    choices = [theme for theme in THEMES if theme not in avoided]
+    compatible = [
+        theme for theme in THEMES
+        if not (time_profile in _DAYTIME_PROFILES and theme in _NIGHT_ONLY_THEMES)
+    ]
+    choices = [theme for theme in compatible if theme not in avoided]
     if not choices:
-        choices = [theme for theme in THEMES if theme != previous_theme]
+        choices = [theme for theme in compatible if theme != previous_theme]
     return rng.choice(choices)
 
 def season_of(day: date) -> str:
@@ -309,7 +318,8 @@ def build_prompt(
 ) -> str:
     rng = rng or random
     style_name = choose_style(previous_style, rng)
-    theme_name = theme_override or choose_theme(previous_theme, rng, recent_themes)
+    profile_name = time_profile_for(hour) if hour is not None else ("day" if slot == "day" else "night")
+    theme_name = theme_override or choose_theme(previous_theme, rng, recent_themes, profile_name)
     if theme_name not in THEMES:
         raise ValueError(f"unknown theme: {theme_name!r}")
     if slot not in ("day", "night"):
@@ -319,7 +329,6 @@ def build_prompt(
     if condition not in WEATHER_PHRASES:
         raise ValueError(f"unknown weather condition: {condition!r}")
 
-    profile_name = time_profile_for(hour) if hour is not None else ("day" if slot == "day" else "night")
     profile = _TIME_PROFILES[profile_name]
     time_scene = rng.choice(profile["presets"])
     composition = rng.choice(COMPOSITIONS)
@@ -385,7 +394,10 @@ def build_prompt(
         )
     else:
         lighting = (
-            "Bright, inviting daylight exposure with rich variation, natural light and clear visual hierarchy. "
+            "STRICT DAYTIME SCENE: unmistakable bright natural daylight with a clearly blue or softly clouded daytime sky, "
+            "sunlit surfaces and crisp daylight shadows. The entire environment must read as daytime, not dusk or night. "
+            "Absolutely no night sky, stars, moon, aurora, midnight colors, nighttime neon, night-market lighting, "
+            "or dark low-key exposure. Keep buildings, streets and background clearly illuminated by the sun. "
         )
 
     return (
