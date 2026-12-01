@@ -1,4 +1,4 @@
-"""Cloudflare Workers AI text-to-image client with a small, bounded retry policy."""
+"""Cloudflare Workers AI text-to-image client with bounded retries and backoff."""
 
 import base64
 import logging
@@ -11,8 +11,8 @@ from .config import MAX_ATTEMPTS
 logger = logging.getLogger(__name__)
 
 API_URL = "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{model}"
-RETRY_DELAY_SECONDS = 5
-REQUEST_TIMEOUT_SECONDS = 120
+RETRY_DELAY_SECONDS = 15
+REQUEST_TIMEOUT_SECONDS = 180
 
 
 class GenerationError(RuntimeError):
@@ -33,11 +33,12 @@ def generate_image(
     sleep=time.sleep,
     timeout: int = REQUEST_TIMEOUT_SECONDS,
 ) -> bytes:
-    """Return the generated image bytes.
+    """Return generated image bytes, retrying transient network/server failures.
 
-    Retries only on network errors, HTTP 429 and HTTP 5xx; each retry uses a new seed.
-    Error messages deliberately omit URLs and headers because the logs of a public repository
-    are public.
+    Each attempt uses a different seed. Backoff grows exponentially to avoid
+    immediately hitting a temporarily overloaded generation service again.
+    Error messages deliberately omit URLs and headers because public repo logs
+    must never expose credentials.
     """
     url = API_URL.format(account_id=account_id, model=model)
     headers = {"Authorization": f"Bearer {api_token}"}
@@ -45,7 +46,7 @@ def generate_image(
 
     for attempt in range(max_attempts):
         if attempt:
-            sleep(RETRY_DELAY_SECONDS * attempt)
+            sleep(RETRY_DELAY_SECONDS * (2 ** (attempt - 1)))
         form = {
             "prompt": (None, prompt),
             "width": (None, str(width)),
@@ -62,13 +63,18 @@ def generate_image(
             last_error = f"HTTP {response.status_code}: {response.text[:200]}"
             if not _is_retryable(response.status_code):
                 raise GenerationError(last_error)
-        logger.warning("generation attempt %d/%d failed: %s", attempt + 1, max_attempts, last_error)
+        logger.warning(
+            "generation attempt %d/%d failed: %s",
+            attempt + 1,
+            max_attempts,
+            last_error,
+        )
 
     raise GenerationError(f"gave up after {max_attempts} attempts; last error: {last_error}")
 
 
 def _is_retryable(status_code: int) -> bool:
-    return status_code == 429 or status_code >= 500
+    return status_code in (408, 429) or status_code >= 500
 
 
 def _decode_image(response) -> bytes:
