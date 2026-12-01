@@ -1,5 +1,5 @@
 Feature: 이미지 생성 요청 (Cloudflare Workers AI)
-  무료 사용량을 아끼기 위해 재시도 횟수를 제한하고, 일시적인 오류만 재시도한다.
+  일시적인 네트워크 및 서버 오류는 지수형 대기 후 최대 네 번까지 재시도한다.
 
   Scenario: 성공하면 디코딩된 이미지 바이트를 돌려준다
     Given Cloudflare가 정상 응답한다
@@ -29,11 +29,11 @@ Feature: 이미지 생성 요청 (Cloudflare Workers AI)
     Then 이미지 바이트를 받는다
     And 요청은 2번 보냈다
 
-  Scenario: 최대 시도 횟수를 넘기면 실패한다
+  Scenario: 최대 네 번 시도해도 실패하면 종료한다
     Given Cloudflare가 항상 HTTP 500 을 돌려준다
     When 프롬프트로 이미지를 생성한다
     Then 생성 오류가 발생한다
-    And 요청은 3번 보냈다
+    And 요청은 4번 보냈다
 
   Scenario: 인증 오류는 재시도하지 않는다
     Given Cloudflare가 항상 HTTP 401 을 돌려준다
